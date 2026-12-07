@@ -1,6 +1,5 @@
 #so i am creating a graph now
 #first thing i create is graph
-
 import os
 
 #1)types DICT
