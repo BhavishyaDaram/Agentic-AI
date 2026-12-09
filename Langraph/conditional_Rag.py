@@ -14,7 +14,6 @@ embeddings = HuggingFaceEmbeddings(model_name = "sentence-transformers/all-MiniL
 def build_retriver(pdf_path : str):
     loader = PyPDFLoader(pdf_path)
     document = loader.load()
-
     splitter = RecursiveCharacterTextSplitter(chunk_size = 800, 
                                               chunk_overlap = 100)
     

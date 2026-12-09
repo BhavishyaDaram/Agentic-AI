@@ -2,3 +2,46 @@ langgraph
 langchain
 langchain-groq
 python-dotenv
+
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-transformers
+faiss-cpu
+pypdf
+
+
+# Backend API
+fastapi
+python-multipart
+pydantic
+
+# Environment variables
+python-dotenv
+
+# Agentic AI
+langgraph
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LLM integrations
+langchain-groq
+langchain-google-genai
+
+# RAG and Vector Database
+langchain-chroma
+chromadb
+sentence-transformers
+
+# Document Processing
+pypdf
+python-docx
+
+# Web Search (optional)
+tavily-python
+
+# HTTP Requests
+httpx
+
