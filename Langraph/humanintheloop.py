@@ -13,11 +13,6 @@ from langgraph.types import interrupt, Command
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_tavily import TavilySearch
 
-
-# =====================================================
-# 1. ENVIRONMENT
-# =====================================================
-
 load_dotenv()
 
 google_api_key = (
@@ -39,20 +34,11 @@ if not tavily_api_key:
 
 os.environ["TAVILY_API_KEY"] = tavily_api_key
 
-
-# =====================================================
-# 2. TOOLS
-# =====================================================
-
 search_tool = TavilySearch(max_results=3)
 tools = [search_tool]
 
 tool_node = ToolNode(tools)
 
-
-# =====================================================
-# 3. WRITER LLM
-# =====================================================
 
 writer_llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
@@ -63,9 +49,6 @@ writer_llm = ChatGoogleGenerativeAI(
 writer_llm_with_tools = writer_llm.bind_tools(tools)
 
 
-# =====================================================
-# 4. STATE
-# =====================================================
 
 class State(TypedDict):
     topic: str
@@ -75,10 +58,6 @@ class State(TypedDict):
     is_approved: bool
     attempt: int
 
-
-# =====================================================
-# 5. WRITER PROMPT
-# =====================================================
 
 WRITER_SYSTEM_PROMPT = (
     "You are an expert LinkedIn content writer. "
@@ -94,9 +73,6 @@ WRITER_SYSTEM_PROMPT = (
 )
 
 
-# =====================================================
-# 6. WRITER NODE
-# =====================================================
 
 def writer_node(state: State) -> dict:
 
@@ -155,10 +131,6 @@ def writer_node(state: State) -> dict:
     }
 
 
-# =====================================================
-# 7. TOOL ROUTER
-# =====================================================
-
 def should_use_tool(state: State):
 
     last_message = state["messages"][-1]
@@ -169,9 +141,6 @@ def should_use_tool(state: State):
     return "extract_draft"
 
 
-# =====================================================
-# 8. EXTRACT DRAFT
-# =====================================================
 
 def extract_draft_node(state: State) -> dict:
 
@@ -194,9 +163,6 @@ def extract_draft_node(state: State) -> dict:
     return {"draft": draft}
 
 
-# =====================================================
-# 9. HUMAN REVIEW NODE
-# =====================================================
 
 def human_review_node(state: State) -> dict:
 
@@ -228,10 +194,6 @@ def human_review_node(state: State) -> dict:
     }
 
 
-# =====================================================
-# 10. CONDITIONAL ROUTER
-# =====================================================
-
 def should_stop_looping(state: State):
 
     if state["is_approved"]:
@@ -246,10 +208,6 @@ def should_stop_looping(state: State):
 
     return "writer"
 
-
-# =====================================================
-# 11. BUILD LANGGRAPH
-# =====================================================
 
 graph = StateGraph(State)
 
@@ -282,18 +240,11 @@ graph.add_conditional_edges(
 )
 
 
-# =====================================================
-# 12. COMPILE
-# =====================================================
 
 checkpointer = MemorySaver()
 
 app = graph.compile(checkpointer=checkpointer)
 
-
-# =====================================================
-# 13. TERMINAL EXECUTION
-# =====================================================
 
 if __name__ == "__main__":
 
